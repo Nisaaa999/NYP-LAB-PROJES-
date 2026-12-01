@@ -1,0 +1,166 @@
+//2.hafta projesi
+//Abstract class kullanmamızın sebebi Lamba,Klima ve guvenlik sistemi class larında kullanacağımız kodları 3 kere tekrara düşmeksizin 1 kere yazıp geçmektir. Class ın abstract olmasının sebebi ise Cihaz classından doğrudan bir nesne üretilmesini engellemektir.
+//Cihazları ayrı sınıflara tanımlamamızın sebebi ise Lambadaki parlaklığın ya da klimadaki sıcaklığın o classa özgü olmasıdır başka bir sınıfta kulanılmayan bir özelliğin tanımlanmasına gerek yoktur.
+
+using System;
+using System.Collections.Generic;
+interface IAyarlanabilir
+{
+    void Ayarla();
+}
+
+abstract class Cihaz
+{
+    public string Kimlik { get; set; }
+    public string Ad { get; set; }
+    public bool AcikMi { get; private set; }
+     public Cihaz(string kimlik, string ad)
+    {
+        AcikMi = false;
+        Kimlik = kimlik;
+        Ad = ad;
+       
+    }
+    public void Acik()
+    {
+        AcikMi = true;
+        Console.WriteLine($"{Ad} acildi.");
+    }
+    public void Kapali()
+    {
+        AcikMi = false;
+        Console.WriteLine($"{Ad} kapali.");
+    }
+    public virtual void BilgileriGoster()
+    {
+        Console.WriteLine("Ad:" + Ad);
+        Console.WriteLine("Kimlik: " + Kimlik);
+        Console.WriteLine("Acik Mi: " + AcikMi);
+    }
+    public class Lamba:Cihaz,IAyarlanabilir
+    {
+        public int Parlaklik { get; private set; }
+        public Lamba(string kimlik, string ad)
+            : base(kimlik, ad) {
+            Parlaklik = 50; }
+            public void Ayarla()
+        {
+            if (!AcikMi)
+            {
+                Console.WriteLine("Lamba kapali ayarlanamaz.");
+                return;
+            }
+            Console.WriteLine("Yeni parlaklik degerini gir(0-100)");
+            int yeniDeger;
+            if (int.TryParse(Console.ReadLine(), out yeniDeger))
+            {
+                if (yeniDeger >= 1 && yeniDeger <= 100)
+                {
+                    Parlaklik = yeniDeger;
+                    Console.WriteLine("Parlaklik ayarkandi.");
+
+                }
+                else
+                {
+                    Console.WriteLine("Gecersiz deger. parlaklik korundu");
+
+                }
+            }
+            else
+            {
+                Console.WriteLine("Hatali giris.");
+            }
+        }
+        public override void BilgileriGoster()
+        {
+            base.BilgileriGoster();
+            Console.WriteLine("Parlaklik: " + Parlaklik);
+        }
+    }
+    class Klima : Cihaz, IAyarlanabilir
+    {
+        public int HedefSicaklik { get; private set; }
+        public Klima(string kimlik, string ad)
+        
+            :base(kimlik, ad){
+                HedefSicaklik = 24;
+            }
+            public void Ayarla() { 
+        
+            if (!AcikMi)
+            {
+                Console.WriteLine("Klima kapali ayarlanamaz.");
+                return;
+            }
+            Console.WriteLine("Yeni sicaklik değeri giriniz(16-30)");
+            int yeniDeger;
+            if (int.TryParse(Console.ReadLine(), out yeniDeger))
+            {
+                if (yeniDeger >= 16 && yeniDeger <= 30)
+                {
+                    HedefSicaklik = yeniDeger;
+                    Console.WriteLine("Sicaklik ayarlandi.");
+
+                }
+                else
+                {
+                    Console.WriteLine("Gecersiz deger. sicaklik korundu");
+
+                }
+            }
+            else
+            {
+                Console.WriteLine("Hatali giris.Sicaklik korundu");
+            } 
+        }
+        public override void BilgileriGoster()
+        {
+            base.BilgileriGoster();
+            Console.WriteLine("Sicaklik: " + HedefSicaklik);
+        }
+    
+    }
+    class GuvenlikSistemi : Cihaz
+    {
+        public GuvenlikSistemi(string kimlik,string ad)
+            : base(kimlik, ad)
+        {
+        }
+        public override void BilgileriGoster()
+        {
+            base.BilgileriGoster();
+            Console.WriteLine("Guvenlik sistemi ayarlanamaz ");
+        }
+    }
+}
+    
+class Program
+{
+    static void Main()
+    {
+        List<Cihaz> cihazlar = new List<Cihaz>();
+
+        cihazlar.Add(new Lamba("1", "Salon Lambasi"));
+        cihazlar.Add(new Klima("2", "Klima"));
+        cihazlar.Add(new GuvenlikSistemi("3", "Guvenlik Sistemi"));
+
+        while (true)
+        {
+            Console.WriteLine("\n--- AKILLI CIHAZ SISTEMI ---");
+            Console.WriteLine("1- Cihazlari Listele");
+            Console.WriteLine("2- Yeni Cihaz Ekle");
+            Console.WriteLine("3- Cihaz Ac");
+            Console.WriteLine("4- Cihaz Kapat");
+            Console.WriteLine("5- Cikis");
+            Console.Write("Seciminiz: ");
+
+            int secim = Convert.ToInt32(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out secim))
+            {
+                Console.WriteLine("Hatali secim!");
+                continue;
+            }
+
+        }
+    }
+}

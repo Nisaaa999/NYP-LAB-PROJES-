@@ -37,7 +37,7 @@ abstract class Cihaz
         Console.WriteLine("Kimlik: " + Kimlik);
         Console.WriteLine("Acik Mi: " + AcikMi);
     }
-    public class Lamba:Cihaz,IAyarlanabilir
+     class Lamba:Cihaz,IAyarlanabilir
     {
         public int Parlaklik { get; private set; }
         public Lamba(string kimlik, string ad)

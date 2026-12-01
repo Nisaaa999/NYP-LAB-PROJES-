@@ -37,130 +37,257 @@ abstract class Cihaz
         Console.WriteLine("Kimlik: " + Kimlik);
         Console.WriteLine("Acik Mi: " + AcikMi);
     }
-     class Lamba:Cihaz,IAyarlanabilir
-    {
-        public int Parlaklik { get; private set; }
-        public Lamba(string kimlik, string ad)
-            : base(kimlik, ad) {
-            Parlaklik = 50; }
-            public void Ayarla()
-        {
-            if (!AcikMi)
-            {
-                Console.WriteLine("Lamba kapali ayarlanamaz.");
-                return;
-            }
-            Console.WriteLine("Yeni parlaklik degerini gir(0-100)");
-            int yeniDeger;
-            if (int.TryParse(Console.ReadLine(), out yeniDeger))
-            {
-                if (yeniDeger >= 1 && yeniDeger <= 100)
-                {
-                    Parlaklik = yeniDeger;
-                    Console.WriteLine("Parlaklik ayarkandi.");
-
-                }
-                else
-                {
-                    Console.WriteLine("Gecersiz deger. parlaklik korundu");
-
-                }
-            }
-            else
-            {
-                Console.WriteLine("Hatali giris.");
-            }
-        }
-        public override void BilgileriGoster()
-        {
-            base.BilgileriGoster();
-            Console.WriteLine("Parlaklik: " + Parlaklik);
-        }
-    }
-    class Klima : Cihaz, IAyarlanabilir
-    {
-        public int HedefSicaklik { get; private set; }
-        public Klima(string kimlik, string ad)
-        
-            :base(kimlik, ad){
-                HedefSicaklik = 24;
-            }
-            public void Ayarla() { 
-        
-            if (!AcikMi)
-            {
-                Console.WriteLine("Klima kapali ayarlanamaz.");
-                return;
-            }
-            Console.WriteLine("Yeni sicaklik değeri giriniz(16-30)");
-            int yeniDeger;
-            if (int.TryParse(Console.ReadLine(), out yeniDeger))
-            {
-                if (yeniDeger >= 16 && yeniDeger <= 30)
-                {
-                    HedefSicaklik = yeniDeger;
-                    Console.WriteLine("Sicaklik ayarlandi.");
-
-                }
-                else
-                {
-                    Console.WriteLine("Gecersiz deger. sicaklik korundu");
-
-                }
-            }
-            else
-            {
-                Console.WriteLine("Hatali giris.Sicaklik korundu");
-            } 
-        }
-        public override void BilgileriGoster()
-        {
-            base.BilgileriGoster();
-            Console.WriteLine("Sicaklik: " + HedefSicaklik);
-        }
     
-    }
-    class GuvenlikSistemi : Cihaz
+}
+class Lamba : Cihaz, IAyarlanabilir
+{
+    public int Parlaklik { get; private set; }
+    public Lamba(string kimlik, string ad)
+        : base(kimlik, ad)
     {
-        public GuvenlikSistemi(string kimlik,string ad)
-            : base(kimlik, ad)
+        Parlaklik = 50;
+    }
+    public void Ayarla()
+    {
+        if (!AcikMi)
         {
+            Console.WriteLine("Lamba kapali ayarlanamaz.");
+            return;
         }
-        public override void BilgileriGoster()
+        Console.WriteLine("Yeni parlaklik degerini gir(0-100)");
+        int yeniDeger;
+        if (int.TryParse(Console.ReadLine(), out yeniDeger))
         {
-            base.BilgileriGoster();
-            Console.WriteLine("Guvenlik sistemi ayarlanamaz ");
+            if (yeniDeger >= 1 && yeniDeger <= 100)
+            {
+                Parlaklik = yeniDeger;
+                Console.WriteLine("Parlaklik ayarkandi.");
+
+            }
+            else
+            {
+                Console.WriteLine("Gecersiz deger. parlaklik korundu");
+
+            }
         }
+        else
+        {
+            Console.WriteLine("Hatali giris.");
+        }
+    }
+    public override void BilgileriGoster()
+    {
+        base.BilgileriGoster();
+        Console.WriteLine("Parlaklik: " + Parlaklik);
     }
 }
-    
+class Klima : Cihaz, IAyarlanabilir
+{
+    public int HedefSicaklik { get; private set; }
+    public Klima(string kimlik, string ad)
+
+        : base(kimlik, ad)
+    {
+        HedefSicaklik = 24;
+    }
+    public void Ayarla()
+    {
+
+        if (!AcikMi)
+        {
+            Console.WriteLine("Klima kapali ayarlanamaz.");
+            return;
+        }
+        Console.WriteLine("Yeni sicaklik değeri giriniz(16-30)");
+        int yeniDeger;
+        if (int.TryParse(Console.ReadLine(), out yeniDeger))
+        {
+            if (yeniDeger >= 16 && yeniDeger <= 30)
+            {
+                HedefSicaklik = yeniDeger;
+                Console.WriteLine("Sicaklik ayarlandi.");
+
+            }
+            else
+            {
+                Console.WriteLine("Gecersiz deger. sicaklik korundu");
+
+            }
+        }
+        else
+        {
+            Console.WriteLine("Hatali giris.Sicaklik korundu");
+        }
+    }
+    public override void BilgileriGoster()
+    {
+        base.BilgileriGoster();
+        Console.WriteLine("Sicaklik: " + HedefSicaklik);
+    }
+
+}
+class GuvenlikSistemi : Cihaz
+{
+    public GuvenlikSistemi(string kimlik, string ad)
+        : base(kimlik, ad)
+    {
+    }
+    public override void BilgileriGoster()
+    {
+        base.BilgileriGoster();
+        Console.WriteLine("Guvenlik sistemi ayarlanamaz ");
+    }
+} 
+
 class Program
 {
     static void Main()
     {
         List<Cihaz> cihazlar = new List<Cihaz>();
 
-        cihazlar.Add(new Lamba("1", "Salon Lambasi"));
-        cihazlar.Add(new Klima("2", "Klima"));
-        cihazlar.Add(new GuvenlikSistemi("3", "Guvenlik Sistemi"));
+        // Baslangic cihazlari
+        cihazlar.Add(new Lamba("C01", "Salon Lambasi"));
+        cihazlar.Add(new Klima("C02", "Salon Klimasi"));
+        cihazlar.Add(new GuvenlikSistemi("C03", "Ev Guvenligi"));
 
         while (true)
         {
-            Console.WriteLine("\n--- AKILLI CIHAZ SISTEMI ---");
+            Console.WriteLine("\n--- AKILLI EV SISTEMI ---");
             Console.WriteLine("1- Cihazlari Listele");
             Console.WriteLine("2- Yeni Cihaz Ekle");
             Console.WriteLine("3- Cihaz Ac");
             Console.WriteLine("4- Cihaz Kapat");
-            Console.WriteLine("5- Cikis");
+            Console.WriteLine("5- Cihaz Ayarlarini Degistir");
+            Console.WriteLine("6- Cikis");
             Console.Write("Seciminiz: ");
 
-            int secim = Convert.ToInt32(Console.ReadLine());
+            int secim;
+
             if (!int.TryParse(Console.ReadLine(), out secim))
             {
-                Console.WriteLine("Hatali secim!");
+                Console.WriteLine("Gecersiz giris!");
                 continue;
             }
 
+            switch (secim)
+            {
+                case 1:
+                    foreach (Cihaz cihaz in cihazlar)
+                    {
+                        cihaz.BilgileriGoster();
+                        Console.WriteLine("------------------");
+                    }
+                    break;
+
+                case 2:
+                    Console.Write("Cihaz kimligi: ");
+                    string kimlik = Console.ReadLine();
+
+                    bool mevcutMu = cihazlar.Exists(c => c.Kimlik == kimlik);
+
+                    if (mevcutMu)
+                    {
+                        Console.WriteLine("Bu kimlik zaten mevcut!");
+                        break;
+                    }
+
+                    Console.Write("Cihaz adi: ");
+                    string ad = Console.ReadLine();
+
+                    Console.WriteLine("Cihaz turu:");
+                    Console.WriteLine("1- Lamba");
+                    Console.WriteLine("2- Klima");
+                    Console.WriteLine("3- Guvenlik Sistemi");
+
+                    int tur;
+
+                    if (!int.TryParse(Console.ReadLine(), out tur))
+                    {
+                        Console.WriteLine("Gecersiz cihaz turu!");
+                        break;
+                    }
+
+                    switch (tur)
+                    {
+                        case 1:
+                            cihazlar.Add(new Lamba(kimlik, ad));
+                            break;
+
+                        case 2:
+                            cihazlar.Add(new Klima(kimlik, ad));
+                            break;
+
+                        case 3:
+                            cihazlar.Add(new GuvenlikSistemi(kimlik, ad));
+                            break;
+
+                        default:
+                            Console.WriteLine("Gecersiz cihaz turu!");
+                            break;
+                    }
+
+                    if (tur >= 1 && tur <= 3)
+                        Console.WriteLine("Cihaz eklendi.");
+
+                    break;
+
+                case 3:
+                    Console.Write("Acilacak cihaz kimligi: ");
+                    string acKimlik = Console.ReadLine();
+
+                    Cihaz acilacak = cihazlar.Find(c => c.Kimlik == acKimlik);
+
+                    if (acilacak != null)
+                        acilacak.Acik();
+                    else
+                        Console.WriteLine("Cihaz bulunamadi!");
+
+                    break;
+
+                case 4:
+                    Console.Write("Kapatilacak cihaz kimligi: ");
+                    string kapatKimlik = Console.ReadLine();
+
+                    Cihaz kapatilacak = cihazlar.Find(c => c.Kimlik == kapatKimlik);
+
+                    if (kapatilacak != null)
+                        kapatilacak.Kapali();
+                    else
+                        Console.WriteLine("Cihaz bulunamadi!");
+
+                    break;
+
+                case 5:
+                    Console.Write("Ayarini degistireceginiz cihaz kimligi: ");
+                    string ayarKimlik = Console.ReadLine();
+
+                    Cihaz ayarlanacak = cihazlar.Find(c => c.Kimlik == ayarKimlik);
+
+                    if (ayarlanacak == null)
+                    {
+                        Console.WriteLine("Cihaz bulunamadi!");
+                        break;
+                    }
+
+                    if (ayarlanacak is IAyarlanabilir ayarlanabilir)
+                    {
+                        ayarlanabilir.Ayarla();
+                    }
+                    else
+                    {
+                        Console.WriteLine("Bu cihaz ayarlanamaz.");
+                    }
+
+                    break;
+
+                case 6:
+                    Console.WriteLine("Program kapatiliyor...");
+                    return;
+
+                default:
+                    Console.WriteLine("Gecersiz secim!");
+                    break;
+            }
         }
     }
 }

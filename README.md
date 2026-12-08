@@ -91,3 +91,34 @@ Cihazlar listelenirken cihaz türüne özel bilgiler de gösterilmelidir:
  Projenin Amacı
 
 Bu proje ile C# dilinde sınıflar, nesneler, kalıtım, soyutlama, kapsülleme, çok biçimlilik ve interface kullanımı gibi temel nesne yönelimli programlama kavramlarının uygulanması amaçlanmaktadır.
+
+
+3.Hafta güncellemesi:
+
+ Yapılan Geliştirmeler
+   Bu haftada Akıllı Ev Simülatörü projesine bildirim sistemi eklendi ve cihaz yönetimi Program sınıfından ayrılarak CihazYoneticisi sınıfına taşındı.
+
+Eklenen yapılar:
+- **IBildirimServisi:** Bildirim gönderme davranışını tanımlayan interface.
+- **KonsolBildirimServisi:** Bildirimleri konsola yazdıran sınıf.
+- **CihazYoneticisi:** Cihaz ekleme, bulma, listeleme, açma, kapatma ve ayarlama işlemlerini yöneten sınıf.
+
+ Sorular ve Cevaplar
+
+1. CihazYoneticisi neden oluşturuldu?
+
+Cihaz yönetimi işlemlerini Program sınıfından ayırmak ve her sınıfın tek bir sorumluluğa sahip olmasını sağlamak için oluşturulmuştur. Böylece kodun okunabilirliği, düzenlenebilirliği ve sürdürülebilirliği artırılmıştır.
+
+2. CihazYoneticisi neden doğrudan KonsolBildirimServisine bağlı değildir?
+
+Çünkü sistemin belirli bir bildirim yöntemine bağımlı olmasını istemiyoruz. IBildirimServisi interface'i kullanılarak gevşek bağlılık sağlanmıştır. Böylece konsol bildirimi yerine SMS veya başka bir bildirim servisi kullanılabilir.
+
+3. Bildirim servisi neden constructor üzerinden verilmektedir?
+
+Dependency Injection prensibini uygulamak için bildirim servisi constructor üzerinden dışarıdan verilmektedir. Böylece CihazYoneticisi bildirim servisinin oluşturulmasından sorumlu olmaz ve farklı bildirim servisleri kolayca kullanılabilir.
+
+4. Kullanılan SOLID prensipleri nelerdir?**
+
+- SRP (Single Responsibility Principle – Tek Sorumluluk Prensibi):** CihazYoneticisi cihaz yönetiminden, KonsolBildirimServisi ise bildirim göndermekten sorumludur.
+- OCP (Open/Closed Principle – Açık/Kapalı Prensibi):** Yeni bildirim servisleri eklenebilir. Mevcut CihazYoneticisi sınıfında değişiklik yapılması gerekmez.
+- DIP (Dependency Inversion Principle – Bağımlılıkların Tersine Çevrilmesi Prensibi):** CihazYoneticisi somut KonsolBildirimServisine değil, IBildirimServisi interface'ine bağımlıdır.
